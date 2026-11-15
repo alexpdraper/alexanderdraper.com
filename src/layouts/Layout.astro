@@ -1,0 +1,496 @@
+---
+// import IconNavbar from '../components/IconNavbar.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+export interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link
+			rel="apple-touch-icon"
+			sizes="57x57"
+			href="/static/favicon.ico/apple-icon-57x57.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="60x60"
+			href="/static/favicon.ico/apple-icon-60x60.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="72x72"
+			href="/static/favicon.ico/apple-icon-72x72.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="76x76"
+			href="/static/favicon.ico/apple-icon-76x76.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="114x114"
+			href="/static/favicon.ico/apple-icon-114x114.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="120x120"
+			href="/static/favicon.ico/apple-icon-120x120.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="144x144"
+			href="/static/favicon.ico/apple-icon-144x144.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="152x152"
+			href="/static/favicon.ico/apple-icon-152x152.png"
+		/>
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="/static/favicon.ico/apple-icon-180x180.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="192x192"
+			href="/static/favicon.ico/android-icon-192x192.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="/static/favicon.ico/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="96x96"
+			href="/static/favicon.ico/favicon-96x96.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="/static/favicon.ico/favicon-16x16.png"
+		/>
+		<link rel="manifest" href="/static/favicon.ico/manifest.json" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<script>
+			import '@github/relative-time-element';
+		</script>
+		<style is:inline>
+			@font-face {
+				font-family: 'Quasimoda';
+				font-weight: 400;
+				font-style: normal;
+				src:
+					url('/fonts/quasimoda/quasimoda-regular.woff2') format('woff2'),
+					url('/fonts/quasimoda/quasimoda-regular.woff') format('woff');
+			}
+
+			@font-face {
+				font-family: 'Quasimoda';
+				font-weight: 400;
+				font-style: italic;
+				src:
+					url('/fonts/quasimoda/quasimoda-regular-italic.woff2') format('woff2'),
+					url('/fonts/quasimoda/quasimoda-regular-italic.woff') format('woff');
+			}
+
+			@font-face {
+				font-family: 'Quasimoda';
+				font-weight: 700;
+				font-style: normal;
+				src:
+					url('/fonts/quasimoda/quasimoda-bold.woff2') format('woff2'),
+					url('/fonts/quasimoda/quasimoda-bold.woff') format('woff');
+			}
+
+			@font-face {
+				font-family: 'Input Mono';
+				font-weight: 400;
+				font-style: normal;
+				src: url('/fonts/input-mono/input-mono-regular.ttf') format('truetype');
+			}
+
+			@font-face {
+				font-family: 'Input Mono';
+				font-weight: 400;
+				font-style: italic;
+				src: url('/fonts/input-mono/input-mono-italic.ttf') format('truetype');
+			}
+		</style>
+	</head>
+	<body>
+		<div class="page-corner page-corner--top-left">
+			<img
+				src="/floral-corner.png"
+				class="page-corner--img"
+				width="852"
+				height="612"
+				alt=""
+			/>
+		</div>
+		<div class="page-corner page-corner--top-right">
+			<img
+				src="/floral-corner.png"
+				class="page-corner--img"
+				width="852"
+				height="612"
+				alt=""
+			/>
+		</div>
+		<div class="page-corner page-corner--bottom-right">
+			<img
+				src="/floral-corner.png"
+				class="page-corner--img"
+				width="852"
+				height="612"
+				alt=""
+			/>
+		</div>
+		<div class="page-corner page-corner--bottom-left">
+			<img
+				src="/floral-corner.png"
+				class="page-corner--img"
+				width="852"
+				height="612"
+				alt=""
+			/>
+		</div>
+		<!-- <IconNavbar /> -->
+		<PageHeader />
+
+		<slot />
+	</body>
+</html>
+
+<style>
+	body {
+		--page-frame-size: var(--spacer);
+		--page-frame-bg-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23508fa2' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+	}
+
+	@media (min-width: 768px) {
+		body {
+			--page-frame-size: var(--spacer);
+		}
+	}
+
+	.page-frame {
+		background-color: var(--c-cloud-dancer);
+		background-image: var(--page-frame-bg-image);
+		background-attachment: fixed;
+		position: fixed;
+		z-index: 5;
+	}
+
+	.page-frame--side {
+		width: var(--page-frame-size);
+		top: 0;
+		bottom: 0;
+	}
+
+	.page-frame--end {
+		height: var(--page-frame-size);
+		right: 0;
+		left: 0;
+	}
+
+	.page-corner {
+		padding: var(--spacer-1);
+		position: fixed;
+		width: calc(50% - 17rem);
+		min-width: 6rem;
+		min-width: min(6rem, calc(50% - 0.5rem));
+		max-width: 20rem;
+		height: auto;
+		z-index: 10;
+		user-select: none;
+		pointer-events: none;
+	}
+
+	@media (min-width: 1024px) {
+		.page-corner {
+			width: calc(50% - 17rem);
+		}
+	}
+
+	.page-corner--top-left {
+		top: 0;
+		left: 0;
+	}
+	.page-corner--top-right {
+		top: 0;
+		right: 0;
+	}
+	.page-corner--top-right > .page-corner--img {
+		transform: rotateY(180deg);
+	}
+	.page-corner--bottom-left {
+		bottom: 0;
+		left: 0;
+	}
+	.page-corner--bottom-left > .page-corner--img {
+		transform: rotateX(180deg);
+	}
+	.page-corner--bottom-right {
+		bottom: 0;
+		right: 0;
+	}
+	.page-corner--bottom-right > .page-corner--img {
+		transform: rotateX(180deg) rotateY(180deg);
+	}
+
+	.page-corner--img {
+		width: 100%;
+		height: auto;
+	}
+
+	/*@media (width < 540px) {
+		.page-corner--bottom-left,
+		.page-corner--bottom-right {
+			display: none;
+		}
+	}*/
+</style>
+
+<style is:global>
+	:root {
+		--c-black-cat: #2e2f31;
+		--c-raven: #090909;
+		--c-satin-deep-black: #1b211f;
+		--c-stark-white: #d2c6b6;
+		--c-crystal-cut: #f8f4ed;
+		--c-cloud-dancer: #f0eee8;
+		--c-bejewelled: #23a66c;
+		--c-angry-flamingo: #ed4b41;
+		--c-marina: #4a81ca;
+		--c-tau-light-ochre: #f7d60d;
+		--c-turbo: #f5cc23;
+		--c-bollywood: #debb32;
+		--c-banana-biscuit: #ffde7b;
+		--c-lemon-bar: #cea02f;
+		--c-mango-orange: #ff8b58;
+		--c-rebel-red: #cd4035;
+		--c-shy-moment: #aaaaff;
+		--c-amorphous-rose: #b1a7b7;
+		--c-country-air: #9fb6c6;
+		--c-lucario-blue: #0b83b5;
+		--c-sea-sight: #00789b;
+		--c-safe-harbour: #1e8ea1;
+		--c-lake-lucerne: #689db7;
+		--c-aegean-sea: #508fa2;
+		--c-rustic-field: #5e684d;
+		--c-grassy-meadow: #76a55b;
+		--c-turf-green: #2a8948;
+		--c-venerable-verde: #abc88c;
+		--c-shallow-shore: #b0dec8;
+		--c-vibrant-hue: #544563;
+		--c-odyssey-plum: #e1c2c5;
+
+		--body-text-color: #725c3d;
+		--body-text-color: #333;
+		--body-text-color: hsl(35, 30%, 20%);
+		--body-text-color: #000000;
+		--body-bg-color: var(--c-cloud-dancer);
+		--border-color: var(--c-stark-white);
+		--link-color: #4c5a78;
+		--link-hover-color: var(--c-bejewelled);
+
+		--accent: 124, 58, 237;
+		--accent-gradient: linear-gradient(
+			45deg,
+			rgb(var(--accent)),
+			#da62c4 30%,
+			white 60%
+		);
+		--accent-gradient: linear-gradient(
+			to right,
+			var(--c-turbo),
+			var(--c-tau-light-ochre),
+			var(--c-angry-flamingo) 70%
+		);
+		--accent-gradient: linear-gradient(
+			to right,
+			#c8d5b9,
+			#8fc0a9 /* #f05d5e 70% */
+		);
+		--accent-gradient: linear-gradient(to bottom, #ffe94c, #7de8ff);
+
+		--spacer-bit: 0.125rem;
+		--spacer-1: 0.25rem;
+		--spacer-2: 0.5rem;
+		--spacer-3: 0.75rem;
+		--spacer-4: 1rem;
+		--spacer-5: 1.25rem;
+		--spacer-6: 1.5rem;
+		--spacer-7: 1.75rem;
+		--spacer-8: 2rem;
+		--spacer-9: 2.25rem;
+		--spacer-10: 2.5rem;
+		--spacer-11: 2.75rem;
+		--spacer-12: 3rem;
+		--spacer-13: 3.25rem;
+		--spacer-14: 3.5rem;
+		--spacer-15: 3.75rem;
+		--spacer-16: 4rem;
+		--spacer: 1rem;
+
+		/* Syntax highlighting */
+		--astro-code-color-text: var(--c-crystal-cut);
+		--astro-code-color-background: #575279;
+		--astro-code-token-constant: var(--c-banana-biscuit);
+		--astro-code-token-string: #770000;
+		--astro-code-token-comment: #cecece;
+		--astro-code-token-keyword: #c2e9ad;
+		--astro-code-token-parameter: #aa0000;
+		--astro-code-token-function: #7de8ff;
+		--astro-code-token-string-expression: var(--c-shallow-shore, #ffe94c);
+		--astro-code-token-punctuation: var(--astro-code-color-text);
+		--astro-code-token-link: #ee0000;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		font-family:
+			Quasimoda,
+			'Source Sans Pro',
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			'Segoe UI',
+			Roboto,
+			Oxygen,
+			Ubuntu,
+			Cantarell,
+			'Open Sans',
+			'Helvetica Neue',
+			sans-serif;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body {
+		margin: 0;
+		font-size: 1rem;
+		background-color: var(--body-bg-color);
+		color: var(--body-text-color);
+		font-weight: 400;
+	}
+
+	@media (min-width: 540px) {
+		body {
+			font-size: 1.125rem;
+		}
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	body,
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	p,
+	ul,
+	ol,
+	li,
+	figure,
+	figcaption,
+	blockquote,
+	dl,
+	dd {
+		margin-top: 0;
+		overflow-wrap: break-word;
+	}
+
+	a {
+		color: #257a40;
+		color: var(--link-color);
+	}
+
+	a:hover {
+		color: var(--link-hover-color);
+	}
+
+	pre {
+		margin-top: 0;
+	}
+
+	.astro-code {
+		padding: var(--spacer);
+		border-radius: 0.5rem;
+		font-size: 1rem;
+	}
+
+	code {
+		font-family:
+			'Input Mono',
+			Menlo,
+			Monaco,
+			Lucida Console,
+			Liberation Mono,
+			DejaVu Sans Mono,
+			Bitstream Vera Sans Mono,
+			Courier New,
+			monospace;
+		color: var(--c-crystal-cut);
+		background-color: #575279;
+		border-radius: 0.25em;
+		padding: 0 var(--spacer-bit);
+	}
+
+	.astro-code > code {
+		padding: 0;
+		border-radius: 0;
+		color: inherit;
+		background-color: transparent;
+	}
+
+	.container {
+		width: 640px;
+		max-width: 100%;
+		margin-right: auto;
+		margin-left: auto;
+		padding-right: var(--spacer);
+		padding-left: var(--spacer);
+	}
+
+	.flex {
+		display: flex;
+	}
+
+	.mb-0 {
+		margin-bottom: 0;
+	}
+
+	.title {
+		padding-top: var(--spacer-2);
+		margin-top: var(--spacer-12);
+		border-top: 1px solid currentColor;
+		font-size: 1rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+</style>

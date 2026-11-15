@@ -1,0 +1,60 @@
+---
+title: When is a list a list (according to the accessibility tree)?
+created: 2022-12-20T18:12:21.678Z
+---
+
+<div class="tldr">
+  If it looks like a list it’ll be a list in the accessibility tree—if not it
+  won’t. If you want to remove the list style from a list and still have screen
+  readers treat it as a list add an explicit `role="list"`.
+</div>
+
+Sometimes a list looks like a list and it is a list. Consider the
+following unordered list.
+
+```html
+<ul>
+  <li>Book</li>
+  <li>Camera</li>
+  <li>House</li>
+</ul>
+```
+
+- Book
+- Camera
+- House
+
+We’ve got a list of three items, where the order isn’t important. Each item in the list starts on a new line preceded by a bullet point. It uses the `<ul>` tag and the children use `<li>` tags. But what if we removed the bullets? Should it still be a list if it doesn’t look like a list? Well, according to browsers, probably not!
+
+If we add some CSS to remove the list style, then the accessibility tree will not treat it as a list.
+
+```css
+ul {
+  list-style: none;
+}
+```
+
+If we still want that list to be treated as a list by screen readers, then we can give it the list role explicitly.
+
+```html
+<ul role="list">
+  <li>Book</li>
+  <li>Camera</li>
+  <li>House</li>
+</ul>
+```
+
+<footer>
+  <p class="mb-0">References</p>
+  <ul class="mb-0">
+    <li>
+      <a
+        href="https://twitter.com/cookiecrook/status/1337226933822603270"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <p class="mb-0">Twitter thread by cookiecrook</p>
+      </a>
+    </li>
+  </ul>
+</footer>

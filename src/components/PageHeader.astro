@@ -1,0 +1,90 @@
+---
+const navItems = [
+	{ title: 'Home', href: '/' },
+	{ title: 'Games', href: '/games/' },
+	{ title: 'Posts', href: '/posts/' },
+	// { title: 'Wishlist', href: '/wishlist/' },
+];
+
+if (import.meta.env.DEV) {
+	navItems.push({ title: 'Wishlist', href: '/wishlist/' });
+}
+
+const activePath = Astro.url.pathname.endsWith('/')
+	? Astro.url.pathname
+	: Astro.url.pathname + '/';
+---
+
+<header>
+	<div class="navbar">
+		<nav class="container">
+			{
+				navItems.map(({ title, href }) => {
+					const active = href === activePath;
+					return (
+						<a href={href} class:list={['nav-link', { active }]}>
+							{title}
+						</a>
+					);
+				})
+			}
+		</nav>
+	</div>
+</header>
+
+<style>
+	header {
+		background-color: white;
+		background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23508fa2' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+		background-attachment: scroll;
+		padding-top: 4.5rem;
+	}
+
+	.navbar {
+		padding: var(--spacer-1) 0;
+		background-color: white;
+		border-top: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--border-color);
+		margin: 0 auto;
+	}
+
+	.navbar .container {
+		max-width: 100%;
+		padding: 0 var(--spacer-2);
+	}
+
+	nav {
+		display: flex;
+		gap: var(--spacer-1);
+		flex-wrap: wrap;
+	}
+
+	@media (min-width: 1260px) {
+		header {
+			padding-top: 0;
+		}
+
+		.navbar {
+			border-top: 0;
+			background-color: transparent;
+		}
+
+		.navbar .container {
+			padding: 0 var(--spacer);
+		}
+	}
+
+	a {
+		padding: var(--spacer-1) var(--spacer-2);
+		font-size: 0.875rem;
+		text-decoration: none;
+		background-color: white;
+		border-radius: 0.25rem;
+	}
+
+	a.nav-link.active,
+	a.nav-link:hover {
+		background-color: var(--link-color);
+		color: var(--body-bg-color);
+	}
+</style>

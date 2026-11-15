@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Games">
+	<main>
+		<div class="container">
+			<h1>Games</h1>
+
+			<h2 class="title">The Tree Climber</h2>
+
+			<p>
+				The Tree Climber was a little game jam made for the the lospec jam. It
+				works with a limited colour palette and resolution based on an imaginary
+				console. It was pretty fun! You can play it in your browser here, but it
+				has some weird jittering on Chromium browsers. Not sure why.
+			</p>
+
+			<div class="game-frame-card">
+				<button id="play-button" class="play-button">
+					<span>Play The Tree Climber</span>
+					<svg
+						class="play-icon"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 448 512"
+						><!-- Font Awesome Pro 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) -->
+						<path
+							d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6zM48 453.5v-395c0-4.6 5.1-7.5 9.1-5.2l334.2 197.5c3.9 2.3 3.9 8 0 10.3L57.1 458.7c-4 2.3-9.1-.6-9.1-5.2z"
+						></path></svg
+					>
+				</button>
+				<iframe
+					hidden
+					id="game-frame"
+					class="game-frame"
+					frameborder="0"
+					src="https://itch.io/embed-upload/4207823?color=37313b"
+					allowfullscreen=""
+					width="720"
+					height="425"
+					><a href="https://alexdraper.itch.io/the-tree-climber">Play The Tree
+					Climber on itch.io</a></iframe
+				>
+			</div>
+		</div>
+	</main>
+</Layout>
+
+<script>
+	const playButton = document.getElementById('play-button');
+	const gameFrame = document.getElementById('game-frame');
+
+	playButton.addEventListener('click', () => {
+		gameFrame.hidden = false;
+		playButton.hidden = true;
+	});
+</script>
+
+<style>
+	main {
+		padding: var(--spacer) 0;
+	}
+
+	@media (min-width: 768px) {
+		main {
+			padding: var(--spacer-8) 0;
+		}
+	}
+
+	h1 {
+		margin-top: 0;
+	}
+
+	.game-frame-card {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--c-black-cat);
+		border-radius: 0.25rem;
+	}
+
+	.play-button {
+		padding: var(--spacer) var(--spacer-8);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacer);
+		font-size: 1rem;
+		font-weight: bold;
+		border-radius: 0.25rem;
+		color: var(--c-black-cat);
+		border: 1px solid var(--c-odyssey-plum);
+		background-color: var(--c-odyssey-plum);
+	}
+
+	.play-button:hover {
+		color: var(--c-odyssey-plum);
+		background-color: var(--c-vibrant-hue);
+	}
+
+	.play-icon {
+		width: 1rem;
+		height: 1rem;
+		fill: currentColor;
+	}
+
+	.game-frame {
+		width: 100%;
+		height: 100%;
+	}
+</style>

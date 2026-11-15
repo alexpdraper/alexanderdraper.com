@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface FrontMatter {
+	title: string;
+	created: string;
+}
+
+const posts = await Astro.glob<FrontMatter>('../feed/*.mdx');
+---
+
+<Layout title="Posts">
+	<main>
+		<div class="container">
+			<article class="wrapper">
+				<div class="article" style="border-top: 0;">
+					<h1>Posts</h1>
+					<p style="margin-bottom: 0">
+						Remember when Twitter became terrible? I made this page then, but I
+						never really added much to it. Maybe I will one day!
+					</p>
+				</div>
+
+				{
+					posts.map((post) => (
+						<section class="article">
+							<p class="article-time">
+								<relative-time datetime={post.frontmatter.created}>
+									{new Date(post.frontmatter.created).toLocaleDateString()}
+								</relative-time>
+							</p>
+							<h2 class="article-title">{post.frontmatter.title}</h2>
+							<div class="article-body">
+								<post.Content />
+							</div>
+						</section>
+					))
+				}
+			</article>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	h1 {
+		margin: 0;
+		padding: 0;
+	}
+
+	.container {
+		padding: 0;
+	}
+
+	.wrapper {
+		background-color: var(--c-cloud-dancer);
+	}
+
+	@media (min-width: 36rem) {
+		.container {
+			padding-right: var(--spacer);
+			padding-left: var(--spacer);
+		}
+		.wrapper {
+			border: 1px solid var(--border-color);
+			border-width: 0 1px;
+		}
+	}
+
+	.article {
+		border-top: 1px solid var(--border-color);
+		padding: var(--spacer);
+	}
+
+	@media (min-width: 540px) {
+		.article {
+			padding: var(--spacer-8);
+		}
+	}
+
+	.article-title {
+		font-size: inherit;
+		font-family:
+			Quasimoda,
+			IBM Plex Sans,
+			sans-serif;
+		margin-bottom: 0;
+		padding-bottom: var(--spacer-2);
+		font-weight: 700;
+	}
+
+	.article-time {
+		float: right;
+		font-size: 0.875rem;
+		padding-left: var(--spacer-2);
+	}
+
+	ul {
+		padding-left: var(--spacer);
+	}
+
+	code {
+		color: #257a40;
+		background-color: var(--c-cloud-dancer);
+		border-radius: 0.25em;
+		padding: 0 var(--spacer-bit);
+	}
+</style>
+
+<style is:global>
+	.tldr {
+		font-style: italic;
+		font-family:
+			Quasimoda,
+			IBM Plex Sans,
+			sans-serif;
+		font-size: 1.125em;
+	}
+
+	.article-body > *:last-child {
+		margin-bottom: 0;
+	}
+
+	.article-body img {
+		max-width: 100%;
+		height: auto;
+		box-shadow: 0 0.25rem 0.5rem rgb(10 10 10 / 0.1);
+		background-color: white;
+		margin: 0;
+		padding: 0;
+		border-radius: 0.25rem;
+	}
+</style>

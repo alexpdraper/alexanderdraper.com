@@ -1,0 +1,14 @@
+---
+title: CSS Selectors Are Read Right to Left
+created: 2022-12-30T05:28:38.236Z
+---
+
+CSS selectors are read right to left. This is especially important when dealing with child selectors.
+
+```css
+.post p {
+  color: #333333;
+}
+```
+
+The above CSS will cause browsers to check every `<p>` and traverse through its parents looking for something with the class `post`.

@@ -1,0 +1,234 @@
+---
+import { Icon } from 'astro-icon';
+
+export interface IconNavItem {
+	label: string;
+	href: string;
+	icon: string;
+}
+
+const activePath = Astro.url.pathname;
+
+const navItems: IconNavItem[] = [
+	{ label: 'Home', icon: 'home-alt', href: '/' },
+	// { label: 'Music', icon: 'music-alt', href: '/music/' },
+	{ label: 'Games', icon: 'dice', href: '/games/' },
+	// { label: 'Photos', icon: 'camera-retro', href: '/photos/' },
+	{ label: 'Posts', icon: 'book', href: '/posts/' },
+	{ label: 'Wishlist', icon: 'gift', href: '/wishlist/' },
+];
+---
+
+<div class="icon-navbar">
+	<div class="container">
+		<nav class="nav-blocks">
+			{
+				navItems.map(({ label, icon, href }) => (
+					<a
+						class:list={['lil-block', { active: href === activePath }]}
+						href={href}
+					>
+						<div class="lil-block-icon">
+							<Icon name={icon} />
+						</div>
+						<span class="lil-block-text">{label}</span>
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</div>
+
+<style>
+	.icon-navbar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: var(--spacer-8);
+		z-index: 5;
+	}
+
+	@media (width > 768px) {
+		.icon-navbar {
+			bottom: var(--spacer);
+		}
+	}
+
+	@media (width < 540px) {
+		.container {
+			padding: 0;
+		}
+	}
+
+	.nav-blocks {
+		--nav-blocks-color: #c8d5b9;
+		--nav-active-bg: #4b9fb4;
+		--nav-active-bg: rgb(255 238 153);
+		--nav-active-bg: rgb(241 137 0);
+		--nav-active-bg: rgb(22 177 72);
+		--nav-active-bg: #8fc0a9;
+		--nav-active-fg: #696d7d;
+		--nav-active-fg: #4b9fb4;
+		--nav-active-fg: #f05d5e;
+
+		/* --nav-blocks-color: #ffe94c; */
+		/* --nav-active-bg: #7de8ff; */
+		/* --nav-active-fg: #f3cce9; */
+		/* fill: #30d07d; */
+		/* background-color: var(--nav-blocks-color); */
+		/* background-image: linear-gradient(
+      to right,
+      rgb(251	219	3),
+      rgb(254	194	1),
+      rgb(255	227	59)
+    );
+    background-image: linear-gradient(
+      to right,
+      var(--nav-active-bg),
+      var(--nav-active-fg)
+    ); */
+		/* background-color: rgba(255, 255, 255, 0.8); */
+		/* backdrop-filter: blur(0.5rem); */
+		display: flex;
+		border-radius: 0.25rem;
+		box-shadow: 0 0.125rem 0.25rem rgba(10, 10, 10, 0.15);
+		overflow: hidden;
+		background-color: var(--body-bg-color);
+		background-color: #fff;
+		border: 1px solid var(--border-color);
+		width: calc(100% - var(--spacer-8));
+		margin: 0 auto;
+	}
+
+	@media (width >= 540px) {
+		.nav-blocks {
+			border-radius: 9999px;
+		}
+	}
+
+	.lil-block {
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+		cursor: pointer;
+		overflow: hidden;
+		position: relative;
+		text-decoration: none;
+		/* width: var(--spacer-13); */
+		min-height: var(--spacer-13);
+		padding-top: var(--spacer-2);
+	}
+
+	.lil-block-icon {
+		display: flex;
+		/* width: var(--spacer-14);
+		height: var(--spacer-10); */
+		flex-grow: 1;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		position: relative;
+		cursor: pointer;
+		/* overflow: hidden; */
+		z-index: 30;
+	}
+
+	.lil-block-icon::before {
+		position: absolute;
+		background-color: var(--nav-active-fg);
+		content: '';
+		border-radius: 9999px;
+		width: var(--spacer-7);
+		height: var(--spacer-7);
+		z-index: 15;
+		scale: 0;
+		border: var(--spacer-bit) solid var(--c-crystal-cut);
+		transition:
+			scale 0.3s ease,
+			transform 0.3s ease,
+			opacity 0.1s ease;
+	}
+
+	.lil-block:is(:focus, :hover, .active) .lil-block-icon::before {
+		scale: 1;
+		opacity: 1;
+	}
+
+	.lil-block::after {
+		position: absolute;
+		/*background: var(--accent-gradient);*/
+		background-color: white;
+		background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23508fa2' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+		/* background-color: var(--nav-active-bg); */
+		/* background-image: linear-gradient(
+			to bottom,
+			var(--nav-active-bg),
+			var(--c-aegean-sea)
+		); */
+		content: '';
+		z-index: 10;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		border-radius: 3rem;
+		/* transform: translateY(-100%); */
+		transform: scale(0);
+		transform-origin: center var(--spacer-5);
+		/* border-bottom: var(--spacer-3) solid var(--c-crystal-cut); */
+		transition:
+			transform 0.2s ease,
+			opacity 0.1s ease,
+			border-radius 0.3s ease;
+		opacity: 0.5;
+	}
+
+	.lil-block:is(:focus, :hover, .active)::after {
+		/* transform: translateY(calc(-1 * var(--spacer-1))); */
+		/* transform: translateY(0); */
+		border-radius: 0;
+		transform: scale(1);
+	}
+
+	.lil-block-icon svg {
+		fill: var(--c-raven);
+		width: var(--spacer-4);
+		height: var(--spacer-4);
+		transition:
+			scale 0.25s,
+			transform 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+		transition-timing-function: cubic-bezier(0.2, -2, 0.6, 3);
+		z-index: 30;
+	}
+
+	.lil-block:is(:focus, :hover, .active) svg {
+		fill: var(--c-crystal-cut);
+		scale: 1.1;
+		transform: rotateZ(15deg);
+	}
+
+	.lil-block-text {
+		/* position: absolute; */
+		color: var(--c-raven);
+		/* bottom: 0; */
+		line-height: 1;
+		font-weight: 600;
+		padding-bottom: var(--spacer-1);
+		font-size: 0.75rem;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		width: 100%;
+		text-align: center;
+		white-space: nowrap;
+		z-index: 11;
+		transition: transform 0.2s ease;
+	}
+
+	.lil-block:is(:focus, :hover, .active) > .lil-block-text {
+		/* color: var(--c-crystal-cut); */
+		/* transform: translateY(calc(-1 * var(--spacer-bit))); */
+		/* background-color: var(--nav-active-bg); */
+		/* text-shadow: 0 1px var(--c-raven); */
+		/* border-top: var(--spacer-bit) solid var(--c-crystal-cut); */
+	}
+</style>

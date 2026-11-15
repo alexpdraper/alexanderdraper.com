@@ -1,0 +1,19 @@
+{
+  "useTabs": true,
+  "singleQuote": true,
+  "plugins": ["prettier-plugin-astro"],
+  "overrides": [
+    {
+      "files": [".*", "*.json", "*.yml", "*.toml", "*.md", "*.mdx"],
+      "options": {
+        "useTabs": false
+      }
+    },
+    {
+      "files": ["*.astro"],
+      "options": {
+        "parser": "astro"
+      }
+    }
+  ]
+}
