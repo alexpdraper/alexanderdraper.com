@@ -58,13 +58,15 @@ export class AboutMeElement extends HTMLElement {
           }
 
           blockquote {
+            --bq-icon-size: 1.5rem;
+
             padding: 0;
             padding-top: 1rem;
             margin: 0;
             border-top: 3px dotted #555;
             margin-bottom: 1rem;
             display: grid;
-            grid-template-columns: 1.5rem 1fr;
+            grid-template-columns: var(--bq-icon-size) 1fr;
             gap: 0.5rem;
           }
 
@@ -74,6 +76,8 @@ export class AboutMeElement extends HTMLElement {
           }
 
           blockquote > svg {
+            width: var(--bq-icon-size);
+            height: var(--bq-icon-size);
             grid-column-start: 1;
             grid-column-end: 2;
           }
