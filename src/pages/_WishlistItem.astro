@@ -1,5 +1,5 @@
 ---
-import { Icon } from 'astro-icon';
+import Icon from '../components/Icon.astro';
 import type { WishlistItemData } from './_wishlist-item-data';
 
 export interface Props extends WishlistItemData {
@@ -27,7 +27,7 @@ const { class: className, title, href, price, image, variants } = Astro.props;
 			<h3>
 				<a class="item-link" href={href} target="_blank">{title}</a>
 				{' '}
-				{href ? <Icon name="external-link" /> : null}
+				{href ? <Icon name="external-link" class="link-icon" /> : null}
 			</h3>
 			<span class="price">
 				{typeof price === 'number' ? `$${price.toFixed(0)}` : price}
@@ -171,7 +171,7 @@ const { class: className, title, href, price, image, variants } = Astro.props;
 		content: '';
 	}
 
-	[astro-icon='external-link'] {
+	.link-icon {
 		width: 0.75rem;
 		height: 0.75rem;
 		fill: var(--body-text-color);

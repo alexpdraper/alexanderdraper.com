@@ -1,5 +1,5 @@
 ---
-import { Icon } from 'astro-icon';
+import Icon from './Icon.astro';
 
 export interface IconNavItem {
 	label: string;
@@ -9,14 +9,14 @@ export interface IconNavItem {
 
 const activePath = Astro.url.pathname;
 
-const navItems: IconNavItem[] = [
+const navItems = [
 	{ label: 'Home', icon: 'home-alt', href: '/' },
 	// { label: 'Music', icon: 'music-alt', href: '/music/' },
 	{ label: 'Games', icon: 'dice', href: '/games/' },
 	// { label: 'Photos', icon: 'camera-retro', href: '/photos/' },
 	{ label: 'Posts', icon: 'book', href: '/posts/' },
 	{ label: 'Wishlist', icon: 'gift', href: '/wishlist/' },
-];
+] as const;
 ---
 
 <div class="icon-navbar">
@@ -121,8 +121,8 @@ const navItems: IconNavItem[] = [
 
 	.lil-block-icon {
 		display: flex;
-		/* width: var(--spacer-14);
-		height: var(--spacer-10); */
+		/*width: var(--spacer-14);
+		height: var(--spacer-14);*/
 		flex-grow: 1;
 		align-items: center;
 		justify-content: center;

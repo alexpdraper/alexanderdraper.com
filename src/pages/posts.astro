@@ -1,12 +1,11 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import FancyDivider from '../components/FancyDivider.astro';
 
-interface FrontMatter {
-	title: string;
-	created: string;
-}
-
-const posts = await Astro.glob<FrontMatter>('../feed/*.mdx');
+const posts = (await getCollection('feed')).sort(
+	(a, b) => b.data.created.valueOf() - a.data.created.valueOf(),
+);
 ---
 
 <Layout title="Posts">
@@ -25,17 +24,22 @@ const posts = await Astro.glob<FrontMatter>('../feed/*.mdx');
 					posts.map((post) => (
 						<section class="article">
 							<p class="article-time">
-								<relative-time datetime={post.frontmatter.created}>
-									{new Date(post.frontmatter.created).toLocaleDateString()}
+								<relative-time datetime={post.data.created}>
+									{new Date(post.data.created).toLocaleDateString()}
 								</relative-time>
 							</p>
-							<h2 class="article-title">{post.frontmatter.title}</h2>
+							<h2 class="article-title">{post.data.title}</h2>
 							<div class="article-body">
-								<post.Content />
+								{render(post).then((renderedPost) => (
+									<renderedPost.Content />
+								))}
 							</div>
 						</section>
 					))
 				}
+				<div class="article">
+					<FancyDivider />
+				</div>
 			</article>
 		</div>
 	</main>
