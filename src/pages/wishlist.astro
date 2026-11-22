@@ -11,22 +11,18 @@ const wishlists = await getWishlists();
 		<div class="container">
 			<h1>Wishlist</h1>
 			{
-				wishlists
-					.filter(
-						(wishlist) => wishlist.title.toUpperCase() === 'CHRISTMAS 2026',
-					)
-					.map((wishlist) => (
-						<section class="wishlist">
-							<h2 class="title">{wishlist.title}</h2>
-							<ul>
-								{wishlist.wishlistItems.map((wishlistItem) => (
-									<li>
-										<WishlistItem {...wishlistItem} />
-									</li>
-								))}
-							</ul>
-						</section>
-					))
+				wishlists.map((wishlist) => (
+					<section class="wishlist">
+						<h2 class="title">{wishlist.title}</h2>
+						<ul>
+							{wishlist.wishlistItems.map((wishlistItem) => (
+								<li>
+									<WishlistItem {...wishlistItem} />
+								</li>
+							))}
+						</ul>
+					</section>
+				))
 			}
 		</div>
 	</main>
@@ -63,6 +59,6 @@ const wishlists = await getWishlists();
 	}
 
 	.wishlist {
-		padding-bottom: var(--spacer-16);
+		margin-bottom: var(--spacer-16);
 	}
 </style>
