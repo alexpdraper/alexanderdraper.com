@@ -14,11 +14,6 @@ const posts = (await getCollection('feed')).sort(
 			<article class="wrapper">
 				<div class="article" style="border-top: 0;">
 					<h1>Posts</h1>
-					<p style="margin-bottom: 0">
-						Remember when Twitter became terrible? I made this page then. I like
-						the idea of posting on my own site much more than posting on social
-						media.
-					</p>
 				</div>
 
 				{
@@ -84,10 +79,7 @@ const posts = (await getCollection('feed')).sort(
 
 	.article-title {
 		font-size: inherit;
-		font-family:
-			Quasimoda,
-			IBM Plex Sans,
-			sans-serif;
+		font-family: var(--main-font-family);
 		margin-bottom: 0;
 		padding-bottom: var(--spacer-2);
 		font-weight: 700;
@@ -126,13 +118,20 @@ const posts = (await getCollection('feed')).sort(
 		margin-bottom: 0;
 	}
 
-	.article-body img {
-		max-width: 100%;
-		height: auto;
+	.article-body p:has(> img) {
+		display: block;
+		width: 100%;
 		box-shadow: 0 0.25rem 0.5rem rgb(10 10 10 / 0.1);
 		background-color: white;
-		margin: 0;
-		padding: 0;
 		border-radius: 0.25rem;
+		overflow: hidden;
+	}
+
+	.article-body img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		margin: 0 auto;
+		padding: 0;
 	}
 </style>
